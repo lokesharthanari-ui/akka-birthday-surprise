@@ -1,0 +1,100 @@
+* { box-sizing: border-box; }
+:root {
+  --blue: #2878d0; --deep: #163d70; --sky: #55b8f2;
+  --ice: #dff3ff; --text: #426b91; --white: #fff;
+}
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100vh; padding: 22px 14px 80px;
+  display: flex; justify-content: center; align-items: center;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, #dff3ff, #a7dfff, #f4fbff);
+  overflow-x: hidden;
+}
+#floatingDecor { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.float-item { position: absolute; bottom: -40px; animation: floatUp linear forwards; opacity: .75; }
+@keyframes floatUp { 0% { transform: translateY(0) rotate(0); opacity: 0; } 15% { opacity: .8; } 100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+.app-shell {
+  position: relative; z-index: 1; width: min(100%, 720px); min-height: 620px;
+  padding: clamp(20px, 5vw, 42px); text-align: center;
+  background: rgba(255,255,255,.88); border: 2px solid white;
+  border-radius: 30px; box-shadow: 0 18px 55px #2878d033;
+}
+.screen { display: none; animation: enter .55s ease both; }
+.screen.active { display: block; }
+@keyframes enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+h1 { color: var(--blue); font-size: clamp(26px, 5vw, 38px); margin: 10px 0 14px; }
+h2, h3 { color: var(--blue); }
+p { line-height: 1.75; }
+.eyebrow { color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: 2px; }
+.muted { color: var(--text); }
+.small { font-size: 13px; }
+.hero-icon { font-size: 65px; animation: pulse 1.7s infinite; }
+.sparkles { font-size: 25px; animation: pulse 2s infinite; }
+@keyframes pulse { 50% { transform: scale(1.12); } }
+.panel { max-width: 350px; margin: 28px auto 0; padding: 22px; background: #f4fbff; border: 1px solid #c5e9ff; border-radius: 22px; }
+.dots { font-size: 26px; letter-spacing: 8px; color: var(--blue); margin: 18px; min-height: 36px; }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 260px; margin: auto; }
+.keypad button { height: 54px; border: 0; border-radius: 14px; background: var(--ice); color: var(--blue); font-size: 21px; cursor: pointer; }
+.keypad button:hover { background: var(--blue); color: white; }
+.feedback { color: var(--blue); font-weight: 700; min-height: 26px; }
+.birthday-title { line-height: 1.2; font-size: clamp(32px, 7vw, 48px); }
+.birthday-title span { color: var(--deep); }
+.characters { font-size: clamp(42px, 10vw, 62px); margin: 20px; animation: bob 2s infinite; }
+@keyframes bob { 50% { transform: translateY(-9px); } }
+.lead { max-width: 500px; margin: 15px auto; }
+.button-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.btn { border: 0; border-radius: 30px; padding: 14px 24px; font-size: 15px; font-weight: 700; cursor: pointer; transition: transform .2s, box-shadow .2s; margin: 8px 4px; }
+.btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 8px 18px #2878d033; }
+.primary { color: white; background: linear-gradient(135deg, var(--sky), var(--blue)); }
+.soft { color: var(--blue); background: var(--ice); }
+.full { width: 100%; }
+.hidden { display: none !important; }
+.score { background: var(--ice); border-radius: 30px; padding: 10px 18px; display: inline-block; }
+.balloon-area { min-height: 230px; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; justify-items: center; gap: 8px; padding: 18px; background: linear-gradient(#eaf7ff, #fff); border-radius: 22px; }
+.balloon { border: 0; background: transparent; font-size: clamp(48px, 10vw, 72px); cursor: pointer; animation: bob 1.8s ease-in-out infinite; transition: transform .3s; }
+.balloon:nth-child(even) { animation-delay: .45s; }
+.balloon.popped { animation: pop .3s forwards; pointer-events: none; }
+@keyframes pop { 50% { transform: scale(1.5); opacity: .5; } 100% { transform: scale(0); opacity: 0; } }
+.cake-scene { position: relative; width: 280px; height: 260px; margin: 30px auto 10px; }
+.cake-body { position: absolute; bottom: 30px; left: 25px; width: 230px; height: 105px; border-radius: 15px 15px 25px 25px; background: linear-gradient(135deg, #8bcfff, #2878d0); box-shadow: inset 0 -10px 0 #1765b5; display: grid; place-items: center; color: white; font-size: 22px; }
+.cake-top { position: absolute; z-index: 2; bottom: 125px; left: 25px; width: 230px; height: 35px; border-radius: 50%; background: #dff3ff; border-bottom: 8px solid #a7dfff; }
+.cake-plate { position: absolute; bottom: 17px; left: 5px; width: 270px; height: 22px; border: 3px solid #a7dfff; border-radius: 50%; background: #eaf7ff; }
+.candles { position: absolute; z-index: 3; bottom: 157px; left: 0; width: 100%; display: flex; justify-content: center; gap: 35px; }
+.candle { position: relative; width: 12px; height: 50px; border-radius: 4px; background: repeating-linear-gradient(45deg, white, white 5px, #55b8f2 5px, #55b8f2 10px); }
+.flame { position: absolute; width: 17px; height: 24px; top: -28px; left: -2px; border-radius: 50% 50% 50% 50%; background: radial-gradient(circle at 50% 70%, #fff7a0, #ffb52e, #ff7626); transform-origin: bottom; animation: flicker .7s infinite alternate; }
+.flame.off { display: none; }
+@keyframes flicker { to { transform: rotate(8deg) scale(1.1); } }
+.bouquet { position: relative; width: min(100%, 330px); height: 260px; margin: 25px auto; border-radius: 50%; background: #eaf7ff; }
+.rose { position: absolute; border: 0; background: transparent; font-size: 55px; cursor: pointer; filter: hue-rotate(170deg); transition: transform .3s; animation: bob 2s infinite; }
+.rose:hover { transform: scale(1.2); }
+.rose.discovered { filter: none; opacity: .55; }
+.rose-one { top: 22px; left: 42px; } .rose-two { top: 12px; right: 42px; }
+.rose-three { top: 75px; left: calc(50% - 28px); } .rose-four { bottom: 30px; left: 55px; } .rose-five { bottom: 25px; right: 48px; }
+.bouquet-ribbon { position: absolute; bottom: -2px; left: calc(50% - 18px); font-size: 38px; }
+.letter { margin: 25px auto 0; max-width: 580px; padding: clamp(18px, 4vw, 30px); text-align: left; background: #f7fcff; border: 1px solid #c5e9ff; border-radius: 20px; }
+.letter h2, .letter h3 { text-align: center; }
+.letter p { line-height: 1.9; color: #426b91; }
+.center, .signature { text-align: center; }
+.signature { color: var(--blue); margin-top: 25px; line-height: 2; }
+.gift-scene { position: relative; display: block; width: 240px; height: 230px; margin: 35px auto; border: 0; background: transparent; cursor: pointer; }
+.gift-body { position: absolute; width: 170px; height: 130px; left: 35px; bottom: 15px; border-radius: 10px; background: linear-gradient(135deg, #55b8f2, #2878d0); box-shadow: 0 12px 24px #2878d044; }
+.gift-ribbon { position: absolute; left: 69px; width: 32px; height: 100%; background: white; }
+.gift-lid { position: absolute; z-index: 2; width: 190px; height: 38px; left: 25px; bottom: 140px; border-radius: 8px; background: var(--deep); transition: transform .8s ease; }
+.gift-bow { position: absolute; z-index: 3; top: 8px; left: 96px; font-size: 43px; transition: transform .8s; }
+.gift-scene.opened .gift-lid { transform: translate(35px, -75px) rotate(25deg); }
+.gift-scene.opened .gift-bow { transform: translate(35px, -75px) rotate(25deg); }
+.final-hearts { font-size: 36px; margin: 18px; }
+.music-toggle { position: fixed; z-index: 10; right: 16px; bottom: 16px; border: 1px solid white; border-radius: 30px; padding: 12px 18px; color: white; background: linear-gradient(135deg, var(--sky), var(--blue)); box-shadow: 0 5px 20px #2878d055; cursor: pointer; }
+footer { margin-top: 35px; color: #7094b4; font-size: 12px; }
+@media (max-width: 560px) {
+  body { padding: 10px 8px 75px; align-items: flex-start; }
+  .app-shell { min-height: 0; padding: 25px 15px; border-radius: 22px; }
+  .balloon-area { grid-template-columns: repeat(2, 1fr); min-height: 280px; }
+  .letter { padding: 16px; }
+  .music-toggle { right: 10px; bottom: 10px; padding: 10px 14px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}

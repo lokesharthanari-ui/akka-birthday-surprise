@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#dff3ff">
+  <title>Happy Birthday Akka 💙</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="floatingDecor" aria-hidden="true"></div>
+
+  <audio id="birthdayMusic" loop preload="metadata">
+    <source src="assets/akka-birthday-song.mp3" type="audio/mpeg">
+    Your browser does not support audio playback.
+  </audio>
+
+  <button id="musicToggle" class="music-toggle" type="button" onclick="toggleMusic()" aria-label="Play or pause birthday music">
+    🎵 Play Music
+  </button>
+
+  <main class="app-shell">
+    <!-- 1. PASSWORD -->
+    <section id="lockScreen" class="screen active">
+      <div class="hero-icon">💙</div>
+      <p class="eyebrow">A LITTLE SURPRISE IS WAITING</p>
+      <h1>For Someone Special</h1>
+      <p class="muted">A tiny birthday world made with lots of love.</p>
+      <div class="panel">
+        <h2>🔐 Enter the secret date</h2>
+        <p class="muted small">Hint: DDMM</p>
+        <div id="dots" class="dots" aria-live="polite">○ ○ ○ ○</div>
+        <div class="keypad">
+          <button type="button" onclick="pressKey('1')">1</button>
+          <button type="button" onclick="pressKey('2')">2</button>
+          <button type="button" onclick="pressKey('3')">3</button>
+          <button type="button" onclick="pressKey('4')">4</button>
+          <button type="button" onclick="pressKey('5')">5</button>
+          <button type="button" onclick="pressKey('6')">6</button>
+          <button type="button" onclick="pressKey('7')">7</button>
+          <button type="button" onclick="pressKey('8')">8</button>
+          <button type="button" onclick="pressKey('9')">9</button>
+          <button type="button" onclick="clearPass()">⌫</button>
+          <button type="button" onclick="pressKey('0')">0</button>
+          <button type="button" onclick="checkPass()">✓</button>
+        </div>
+        <p id="passwordMessage" class="feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- 2. WELCOME -->
+    <section id="welcomeScreen" class="screen">
+      <div class="sparkles">✨ 💙 ✨</div>
+      <p class="eyebrow">TODAY IS ALL ABOUT YOU</p>
+      <h1 class="birthday-title">HAPPY BIRTHDAY<br><span>AKKAAA! 🎂</span></h1>
+      <div class="characters" aria-label="Teddy bear, hearts and bunny">🧸 💕 🐰</div>
+      <p class="lead">Un smile eppovume ippadiye irukkanum. Innikki full day unakkuthaan, Akka! 🥰</p>
+      <h2>Are you ready for your birthday surprise?</h2>
+      <div class="button-row">
+        <button class="btn primary" type="button" onclick="sayYes()">YES! 💙</button>
+        <button class="btn soft" type="button" onclick="sayNo()">NO 🙈</button>
+      </div>
+      <p id="answerMessage" class="feedback" aria-live="polite"></p>
+      <button id="beginButton" class="btn primary hidden" type="button" onclick="startSurprise()">Let's Begin! 🎁</button>
+    </section>
+
+    <!-- 3. BALLOONS -->
+    <section id="balloonScreen" class="screen">
+      <p class="eyebrow">SURPRISE 01</p>
+      <h1>Pop the Balloons, Akka! 🎈</h1>
+      <p class="muted">Tap all four balloons to unlock your next surprise.</p>
+      <h2 id="balloonScore" class="score">0 / 4 popped</h2>
+      <div class="balloon-area">
+        <button class="balloon" type="button" aria-label="Pop balloon 1" onclick="popBalloon(this)">🎈</button>
+        <button class="balloon" type="button" aria-label="Pop balloon 2" onclick="popBalloon(this)">🎈</button>
+        <button class="balloon" type="button" aria-label="Pop balloon 3" onclick="popBalloon(this)">🎈</button>
+        <button class="balloon" type="button" aria-label="Pop balloon 4" onclick="popBalloon(this)">🎈</button>
+      </div>
+      <p id="balloonMessage" class="feedback">Come on Akka! You can do it! 💙</p>
+      <div id="balloonComplete" class="hidden">
+        <h2>Yayyyy! You did it! 🎉</h2>
+        <button class="btn primary" type="button" onclick="showScreen('cakeScreen')">Next Surprise 🎂</button>
+      </div>
+    </section>
+
+    <!-- 4. CAKE -->
+    <section id="cakeScreen" class="screen">
+      <p class="eyebrow">SURPRISE 02</p>
+      <h1>Make a Wish, Akka! 🎂</h1>
+      <p class="muted">Close your eyes, make a beautiful wish and blow out the candles.</p>
+      <div class="cake-scene" aria-label="Birthday cake with three candles">
+        <div class="candles">
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+          <span class="candle"><i class="flame"></i></span>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-body"><span>💙　💙　💙</span></div>
+        <div class="cake-plate"></div>
+      </div>
+      <p id="cakeMessage" class="feedback">Your birthday wish is waiting! ✨</p>
+      <button id="blowButton" class="btn primary" type="button" onclick="blowCandles()">Blow the Candles 🌬️</button>
+      <div id="cakeComplete" class="hidden">
+        <h2>May all your wishes come true! 💙</h2>
+        <button class="btn primary" type="button" onclick="showScreen('roseScreen')">Receive Your Roses 🌹</button>
+      </div>
+    </section>
+
+    <!-- 5. ROSES -->
+    <section id="roseScreen" class="screen">
+      <p class="eyebrow">SURPRISE 03</p>
+      <h1>A Bouquet for You, Akka! 🌹</h1>
+      <p class="muted">Tap each flower to discover a little wish from us.</p>
+      <div class="bouquet">
+        <button class="rose rose-one" onclick="revealRose(0)" aria-label="Rose one">🌹</button>
+        <button class="rose rose-two" onclick="revealRose(1)" aria-label="Rose two">🌹</button>
+        <button class="rose rose-three" onclick="revealRose(2)" aria-label="Rose three">🌹</button>
+        <button class="rose rose-four" onclick="revealRose(3)" aria-label="Rose four">🌹</button>
+        <button class="rose rose-five" onclick="revealRose(4)" aria-label="Rose five">🌹</button>
+        <div class="bouquet-ribbon">🎀</div>
+      </div>
+      <p id="roseMessage" class="feedback" aria-live="polite">Tap a rose to reveal a message! 💙</p>
+      <p id="roseScore" class="muted small">0 / 5 flowers discovered</p>
+      <div id="roseComplete" class="hidden">
+        <h2>All our wishes are yours! 💐</h2>
+        <button class="btn primary" type="button" onclick="showScreen('letterScreen')">Read Your Letter 💌</button>
+      </div>
+    </section>
+
+    <!-- 6. LETTER -->
+    <section id="letterScreen" class="screen">
+      <p class="eyebrow">A LETTER FROM YOUR FAVOURITE TROUBLEMAKERS</p>
+      <h1>A Special Letter for You 💌</h1>
+      <p class="muted">A little love, a little teasing, and lots of memories.</p>
+      <button id="openLetterButton" class="btn primary" type="button" onclick="openLetter()">Open Your Letter 💙</button>
+      <article id="letterContent" class="letter hidden">
+        <h2>Dear Akkaaa! 🥹💙</h2>
+        <p>First of all, <strong>Happiest Birthday to youuu!</strong> 🎂🎉</p>
+        <p>Enna solla nu theriyala Akka... but inniku unakku oru special day. Un life-la innum neraya happiness, success, love and beautiful memories varanum nu manasara wish pandren. ❤️</p>
+        <p>Nee eppovume ippadiye sirichitu happy-ah irukkanum. Un smile paatha engalukkum automatically happiness vandhudum. 🫂</p>
+        <p>Sometimes silly silly things pesi sirippom. 😂 But indha chinna chinna moments dhaan namma bond-ah beautiful-ah make pannudhu.</p>
+        <p>Life-la evlo problems vandhaalum nee strong-ah face pannanum. Un dreams ellame achieve pannanum. Nee nenakkura ella nalla vishayangalum un life-la nadakkanum.</p>
+        <h3>One thing always remember, Akka... ❤️</h3>
+        <p>Unakku happy moments irundhaalum, sad moments irundhaalum, unna support panna naanga rendu perum iruppom. Nee eppovume alone illa. 🫂</p>
+        <p>Engalukku nee just oru person illa... namma life-la romba special-ah irukkura oru beautiful soul.</p>
+        <h3>Finally, one small request... 🥰</h3>
+        <p>Eppovume over-ah think pannadha, neraya sirichitu iru, un health-ah paarthuko, and un happiness-ah never compromise pannadha!</p>
+        <h2 class="center">HAPPIEST BIRTHDAY AKKAAA! 🎂💙</h2>
+        <p>Un life full-ah blue sky maadhiri peaceful-ah, stars maadhiri bright-ah irukkanum! ✨</p>
+        <p class="signature">Lots and lots of love,<br><strong>Lokii &amp; Charmito 🧸💙</strong><br><em>Forever your little troublemakers! 😂❤️</em></p>
+        <button class="btn primary full" type="button" onclick="showScreen('giftScreen')">One Last Surprise 🎁</button>
+      </article>
+    </section>
+
+    <!-- 7. GIFT -->
+    <section id="giftScreen" class="screen">
+      <p class="eyebrow">THE FINAL SURPRISE</p>
+      <h1>One Last Surprise, Akka! 🎁</h1>
+      <p class="muted">Tap the gift box to open your surprise.</p>
+      <button id="giftBox" class="gift-scene" type="button" onclick="openGift()" aria-label="Open birthday gift">
+        <span class="gift-bow">🎀</span>
+        <span class="gift-lid"></span>
+        <span class="gift-body"><span class="gift-ribbon"></span></span>
+      </button>
+      <div id="finalMessage" class="hidden">
+        <div class="final-hearts">💙 💖 💙</div>
+        <h2>HAPPIEST BIRTHDAY AKKAAA! 🎂</h2>
+        <p>Akkaaa! This little surprise is just for you. Nee eppovume happy-ah irukkanum.</p>
+        <p>Un life-la happiness, success, love and beautiful memories niraya irukkanum.</p>
+        <p>Evlo distance irundhaalum, evlo busy-ah irundhaalum, namma bond eppovume special dhaan! 🫂</p>
+        <h2>I LOVE YOU SO MUCH AKKA! 💙</h2>
+        <p class="signature">With endless love,<br><strong>Lokii &amp; Charmito 🧸</strong></p>
+        <button class="btn primary" type="button" onclick="replayBirthday()">Replay Birthday 🔄</button>
+      </div>
+    </section>
+
+    <footer>Made with 💙 by Lokii &amp; Charmito</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
